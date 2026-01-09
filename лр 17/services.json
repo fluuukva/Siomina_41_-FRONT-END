@@ -1,0 +1,12 @@
+[
+  {"id": 1, "name": "Кератин: Короткие", "price": 100, "category": "keratin", "img": "images/keratin.png"},
+  {"id": 2, "name": "Кератин: Средние", "price": 120, "category": "keratin", "img": "images/keratin.png"},
+  {"id": 3, "name": "Кератин: Длинные", "price": 150, "category": "keratin", "img": "images/keratin.png"},
+  {"id": 4, "name": "Ботокс: Питание", "price": 80, "category": "botox", "img": "images/botox.png"},
+  {"id": 5, "name": "Ботокс: Глянец", "price": 95, "category": "botox", "img": "images/botox.png"},
+  {"id": 6, "name": "Холодное: SOS", "price": 70, "category": "recovery", "img": "images/recovery.png"},
+  {"id": 7, "name": "Холодное: Блеск", "price": 75, "category": "recovery", "img": "images/recovery.png"},
+  {"id": 8, "name": "Курс: Мастер-старт", "price": 300, "category": "courses", "img": "images/courses.png"},
+  {"id": 9, "name": "Курс: Profi", "price": 500, "category": "courses", "img": "images/courses.png"},
+  {"id": 10, "name": "Пилинг кожи головы", "price": 40, "category": "recovery", "img": "images/recovery.png"}
+]

@@ -1,0 +1,22 @@
+body {
+  margin: 0;
+  background-color: #131313;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.site-wrapper {
+  max-width: 2000px;
+  margin: 0 auto;
+  padding-left: 0;
+  padding-right: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --page-padding-desktop: 18px;
+  --page-padding-laptop: 15px;
+  --page-padding-tablet: 10px;
+  --page-padding-mobile: 8px;
+  --page-padding-small-mobile: 5px;
+}

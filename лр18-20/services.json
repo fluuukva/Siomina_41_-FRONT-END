@@ -1,0 +1,12 @@
+[
+  { "id": 1, "name": "Кератиновое выпрямление", "price": 100, "category": "Кератин", "img": "images/keratin.png" },
+  { "id": 2, "name": "Ботокс для волос", "price": 120, "category": "Ботокс", "img": "images/botox.png" },
+  { "id": 3, "name": "Холодное восстановление", "price": 80, "category": "Уход", "img": "images/recovery.png" },
+  { "id": 4, "name": "Пилинг кожи головы", "price": 45, "category": "Уход", "img": "images/recovery.png" },
+  { "id": 5, "name": "Подравнивание кончиков", "price": 30, "category": "Стрижка", "img": "images/salon.png" },
+  { "id": 6, "name": "Курс 'Мастер Кератина'", "price": 500, "category": "Обучение", "img": "images/courses.png" },
+  { "id": 7, "name": "Курс 'PRO Ботокс'", "price": 450, "category": "Обучение", "img": "images/courses.png" },
+  { "id": 8, "name": "Нанопластика волос", "price": 180, "category": "Кератин", "img": "images/keratin.png" },
+  { "id": 9, "name": "Биксипластия", "price": 140, "category": "Кератин", "img": "images/keratin.png" },
+  { "id": 10, "name": "Проф. маска для дома", "price": 60, "category": "Товары", "img": "images/girl.png" }
+]                   

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР16: Гонки на ООП JavaScript</title>
+    <style>
+        #game-area {
+            width: 500px; 
+            height: 700px; 
+            border: 5px solid #007bff;
+            position: relative; 
+            margin: 20px auto;
+            overflow: hidden; 
+            background-color: #555; 
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        #info-bar {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        .car {
+            position: absolute;
+            width: 50px;
+            height: 80px;
+            border-radius: 5px;
+            box-sizing: border-box;
+            transition: left 0.05s linear; 
+        }
+        .player-car {
+            background-color: #007bff; 
+            border: 3px solid #fff;
+        }
+        .npc-car {
+            background-color: #dc3545; 
+            border: 2px solid #000;
+        }
+        #restart-button {
+            display: none; 
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 15px 30px;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="text-align: center;">Мини-игра "Гонки" (Стрелки ← →)</h1>
+    <div id="info-bar">Очки: 0</div>
+    <div id="game-area">
+        <button id="restart-button">Начать заново</button>
+    </div>
+
+    <script src="racing.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URBASH.hair</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/header_banner.css">
+  <link rel="stylesheet" href="css/about_us.css">
+  <link rel="stylesheet" href="css/certificate_block.css">
+  <link rel="stylesheet" href="css/our_masters.css">
+  <link rel="stylesheet" href="css/price_services.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/reviews.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/modal_appointment.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <style>
+    html { scroll-behavior: smooth; }
+#appointment-modal.appointment-modal {
+  display: none; 
+  position: fixed; 
+  z-index: 1000; 
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto; 
+  background-color: rgba(0, 0, 0, 0.85); 
+  display: flex; 
+  justify-content: center;
+  align-items: center;
+  opacity: 0; 
+  visibility: hidden; 
+  transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
+}
+
+#appointment-modal.appointment-modal.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+#appointment-modal .appointment-modal__content {
+  background-color: #1a1a1a; 
+  color: #f0f0f0; 
+  padding: 40px; 
+  border-radius: 12px; 
+  position: relative;
+  width: 90%;
+  max-width: 550px; 
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7); 
+  transform: translateY(-20px); 
+  transition: transform 0.3s ease-out;
+  border: 1px solid rgba(255, 255, 255, 0.1); 
+  box-sizing: border-box; 
+}
+
+#appointment-modal.is-visible .appointment-modal__content {
+  transform: translateY(0);
+}
+
+#appointment-modal .appointment-modal__title {
+  font-family: 'Playfair Display', serif; 
+  font-size: 2.2em; 
+  text-align: center;
+  margin-bottom: 30px;
+  color: #e0b06b; 
+  letter-spacing: 1px;
+}
+
+#appointment-modal .appointment-modal__close {
+  color: #e0b06b; 
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 36px; 
+  font-weight: normal; 
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: color 0.2s ease-in-out;
+  line-height: 1; 
+  padding: 0; 
+}
+
+#appointment-modal .appointment-modal__close:hover,
+#appointment-modal .appointment-modal__close:focus {
+  color: #ffde94; 
+  text-decoration: none;
+  outline: none; 
+}
+
+#appointment-modal .appointment-form .form-group {
+  margin-bottom: 25px; 
+}
+
+#appointment-modal .appointment-form label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: 'Montserrat', sans-serif; 
+  font-weight: 500;
+  color: #cccccc; 
+  font-size: 0.95em;
+}
+
+#appointment-modal .appointment-form input[type="text"],
+#appointment-modal .appointment-form input[type="tel"],
+#appointment-modal .appointment-form select {
+  width: 100%;
+  padding: 14px 18px; 
+  border: 1px solid rgba(255, 255, 255, 0.2); 
+  border-radius: 8px; 
+  background-color: #2a2a2a; 
+  color: #f0f0f0; 
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  -webkit-appearance: none; 
+  -moz-appearance: none;
+  appearance: none;
+}
+
+#appointment-modal .appointment-form input[type="text"]::placeholder,
+#appointment-modal .appointment-form input[type="tel"]::placeholder {
+    color: #888; 
+    opacity: 1; 
+}
+
+#appointment-modal .appointment-form select option[value=""]:first-of-type {
+    color: #888; 
+    display: none; 
+}
+#appointment-modal .appointment-form select:invalid {
+    color: #888; 
+}
+#appointment-modal .appointment-form select option {
+  background-color: #2a2a2a; 
+  color: #f0f0f0; 
+}
+
+
+#appointment-modal .appointment-form select {
+  background-image: url('data:image/svg+xml;utf8,<svg fill="%23e0b06b" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>'); 
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 18px;
+  padding-right: 40px; 
+}
+
+#appointment-modal .appointment-form input[type="text"]:focus,
+#appointment-modal .appointment-form input[type="tel"]:focus,
+#appointment-modal .appointment-form select:focus {
+  border-color: #e0b06b; 
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(224, 176, 107, 0.3); 
+}
+
+#appointment-modal .appointment-form input[type="range"] {
+  -webkit-appearance: none; 
+  appearance: none;
+  width: 100%;
+  height: 8px; 
+  margin-top: 15px;
+  outline: none;
+  background: transparent; 
+  cursor: grab;
+}
+
+#appointment-modal .appointment-form input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 8px;
+  background: #3a3a3a; 
+  border-radius: 5px;
+  border: none;
+  box-shadow: none;
+}
+
+#appointment-modal .appointment-form input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px; 
+  height: 20px;
+  border-radius: 50%; 
+  background: #e0b06b; 
+  cursor: grab;
+  border: 2px solid #fff; 
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.4);
+  margin-top: -6px; 
+}
+
+#appointment-modal .appointment-form input[type="range"]::-moz-range-track {
+  width: 100%;
+  height: 8px;
+  background: #3a3a3a; 
+  border-radius: 5px;
+  border: none;
+  box-shadow: none;
+}
+
+#appointment-modal .appointment-form input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e0b06b; 
+  cursor: grab;
+  border: 2px solid #fff;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.4);
+}
+
+#appointment-modal .appointment-form input[type="range"]::-ms-track {
+  width: 100%;
+  height: 8px;
+  background: transparent; 
+  border-color: transparent;
+  color: transparent;
+}
+#appointment-modal .appointment-form input[type="range"]::-ms-fill-lower {
+    background: #3a3a3a;
+    border-radius: 5px;
+}
+#appointment-modal .appointment-form input[type="range"]::-ms-fill-upper {
+    background: #3a3a3a;
+    border-radius: 5px;
+}
+#appointment-modal .appointment-form input[type="range"]::-ms-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e0b06b;
+  cursor: grab;
+  border: 2px solid #fff;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.4);
+}
+
+#appointment-modal #hair-length-group label span {
+  font-weight: 600;
+  color: #e0b06b; 
+}
+
+#appointment-modal .appointment-form .button {
+  width: 100%;
+  padding: 16px;
+  background-color: #e0b06b; 
+  color: #1a1a1a; 
+  border: none;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.1em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  letter-spacing: 0.5px;
+  margin-top: 15px;
+}
+
+#appointment-modal .appointment-form .button:hover {
+  background-color: #ffde94; 
+  transform: translateY(-2px); 
+}
+
+#appointment-modal .appointment-form .button:active {
+  transform: translateY(0);
+}
+    
+  </style>
+</head>
+<body>
+
+  <div class="site-wrapper">
+    <header class="header">
+      <div class="header__inner">
+        <a href="#" class="logo">URBASH.hair</a>
+        <nav class="main-nav">
+          <ul>
+            <li><a href="#about-us">О нас</a></li>
+            <li><a href="#price-services">Прайс/Услуги</a></li>
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+            <li><a href="#" id="open-appointment-modal-nav">Запись</a></li> 
+          </ul>
+        </nav>
+        <div class="header-icons">
+          <a href="https://www.instagram.com/urbash.hair/" target="_blank" class="instagram-icon">
+            <img src="images/inst.png" alt="Instagram">
+          </a>
+          <button class="menu-toggle">
+            <img src="images/menu.png" alt="Меню">
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-banner">
+      <div class="hero-banner__content-wrapper">
+        <div class="hero-content">
+          <h1>Искусство роскошных волос.</h1>
+          <p>
+            Там, где элегантность встречается с<br>
+            совершенством. Ваши волосы – бесценное<br>
+            произведение.
+          </p>
+          <a href="#" class="button">Мой блеск</a>
+        </div>
+      </div>
+
+      <div class="hero-banner__image-block">
+        <img src="images/salon.png" alt="Интерьер салона" class="hero-image-salon">
+        <img src="images/girl.png" alt="Девушка с роскошными волосами" class="hero-image-girl">
+        <div class="hero-banner__gradient-overlay"></div>
+      </div>
+    </section>
+
+     <section class="about-us" id="about-us">
+      <div class="site-wrapper">
+        <h2 class="about-us__title">О нас</h2>
+        <div class="about-us__content">
+          <div class="about-us__text-block">
+            <p>
+              URBASH.hair – пространство<br>
+              эксклюзивной красоты, где мечты<br>
+              о совершенных волосах<br>
+              становятся реальностью. Мы<br>
+              специализируемся на кератине,<br>
+              ботоксе и холодном<br>
+              восстановлении, используя только<br>
+              премиальные методики и<br>
+              продукты. Наши мастера – элита в<br>
+              своем деле, создающая<br>
+              индивидуальные шедевры.<br>
+              Ощутите истинную роскошь ухода.
+            </p>
+            <a href="work-with-us.html" class="button">Ощутить</a>
+          </div>
+          <div class="about-us__images-wrapper">
+            <img src="images/armchair.png" alt="Салон красоты 1">
+            <img src="images/mirror.png" alt="Салон красоты 2">
+            <img src="images/table.png" alt="Салон красоты 3">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="certificate-section-alt">
+        <div class="certificate-section-alt__content">
+            <div class="certificate-section-alt__image-certificate">
+                <img src="images/certificate.png" alt="Сертификат URBASH.hair" loading="lazy">
+            </div>
+            <div class="certificate-section-alt__text">
+                <p>Мы гордимся высоким уровнем подготовки наших специалистов. Все наши мастера регулярно проходят обучение и подтверждают свою квалификацию, чтобы предлагать вам самые актуальные тренды и передовые технологии в индустрии красоты. Ваш идеальный образ – в надежных руках профессионалов URBASH.hair.</p>
+            </div>
+        </div>
+        <img src="images/picture.png" alt="Декоративные линии" class="certificate-section-alt__decorative-lines" loading="lazy">
+    </section>
+
+    <section class="our-masters">
+      <div class="site-wrapper">
+        <h2 class="our-masters__title">Наши мастера</h2>
+        <div class="master-card">
+          <div class="master-card__image-wrapper">
+            <img src="images/karina.png" alt="Мастер Карина" loading="lazy">
+          </div>
+          <div class="master-card__info">
+            <h3 class="master-card__name">Карина</h3>
+            <p class="master-card__description">
+              Создательница URBASH.hair,<br>
+              превращающая волосы<br>
+              в сияющие шедевры.
+            </p>
+            <h4 class="master-card__services-title">Услуги:</h4>
+            <ul class="master-card__services-list">
+              <li>Кератиновое выпрямление</li>
+              <li>Ботокс</li>
+              <li>Холодное восстановление</li>
+              <li>Обучение</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="price-services" id="price-services">
+      <h2 class="price-services__title">Прайс/Услуги</h2>
+      <div class="price-services__grid">
+        <a href="#" class="price-services__item" data-service="keratin">
+          <div class="content-wrapper">
+            <div class="price-services__icon-wrapper">
+              <img src="images/keratin.png" alt="Кератин" class="price-services__icon">
+            </div>
+            <p class="price-services__text">Кератиновое выпрямление</p>
+          </div>
+        </a>
+        <a href="#" class="price-services__item" data-service="botox">
+          <div class="content-wrapper">
+            <div class="price-services__icon-wrapper">
+              <img src="images/botox.png" alt="Ботокс" class="price-services__icon">
+            </div>
+            <p class="price-services__text">Ботокс</p>
+          </div>
+        </a>
+        <a href="#" class="price-services__item" data-service="recovery">
+          <div class="content-wrapper">
+            <div class="price-services__icon-wrapper">
+              <img src="images/recovery.png" alt="Холодное восстановление" class="price-services__icon">
+            </div>
+            <p class="price-services__text">Холодное восстановление</p>
+          </div>
+        </a>
+        <a href="#" class="price-services__item" data-service="courses">
+          <div class="content-wrapper">
+            <div class="price-services__icon-wrapper">
+              <img src="images/courses.png" alt="Обучение" class="price-services__icon">
+            </div>
+            <p class="price-services__text">Обучение/Курсы</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <div class="appointment-modal" id="appointment-modal">
+      <div class="appointment-modal__content">
+        <button class="appointment-modal__close" id="close-modal-btn">&times;</button>
+        <h2 class="appointment-modal__title">Онлайн запись</h2>
+        <form class="appointment-form" id="main-appointment-form">
+          <div class="form-group">
+            <label for="service-select">Выберите услугу</label>
+            <select id="service-select" name="service" required>
+              <option value="">-- Выберите услугу --</option>
+              <option value="keratin">Кератиновое выпрямление</option>
+              <option value="botox">Ботокс</option>
+              <option value="recovery">Холодное восстановление</option>
+              <option value="courses">Обучение/Курсы</option>
+            </select>
+          </div>
+          <div class="form-group" id="hair-length-group" style="display: none;">
+            <label for="hair-length-slider">Длина волос: <span id="hair-length-value">30см</span>, цена: <span id="service-price">0 BYN</span></label>
+            <input type="range" id="hair-length-slider" name="hair_length" min="30" max="85" step="5" value="30">
+          </div>
+          <div class="form-group">
+            <label for="appointment-date">Выберите дату</label>
+            <input type="text" id="appointment-date" name="appointment_date" placeholder="Выберите дату" required>
+          </div>
+          <div class="form-group">
+            <label for="user-name">Ваше имя</label>
+            <input type="text" id="user-name" name="user_name" placeholder="Ваше имя" required>
+          </div>
+          <div class="form-group">
+            <label for="user-phone">Номер телефона</label>
+            <input type="tel" id="user-phone" name="user_phone" placeholder="+375 (XX) XXX-XX-XX" required>
+          </div>
+          <button type="submit" class="button">Записаться</button>
+        </form>
+      </div>
+    </div>
+
+    <section class="reviews-section" id="reviews">
+        <div class="site-wrapper">
+            <h2 class="reviews-section__title">Отзывы</h2>
+            <div class="reviews-section__header">
+                <div class="reviews-section__rating reviews-section__rating--overall">
+                    <span class="star filled"></span>
+                    <span class="star filled"></span>
+                    <span class="star filled"></span>
+                    <span class="star filled"></span>
+                    <span class="star unfilled"></span>
+                    <span class="reviews-section__average-rating">4/5</span>
+                </div>
+            </div>
+
+            <div class="reviews-carousel">
+                <button class="carousel-arrow carousel-arrow--prev"></button>
+                <div class="reviews-carousel__inner">
+                    <div class="review-card">
+                        <div class="review-card__header">
+                            <div class="review-card__avatar"></div>
+                            <div class="review-card__user-info">
+                                <span class="review-card__username">Username 1</span>
+                                <div class="review-card__rating">
+                                    <span class="star filled"></span>
+                                    <span class="star filled"></span>
+                                    <span class="star filled"></span>
+                                    <span class="star filled"></span>
+                                    <span class="star unfilled"></span>
+                                    <span class="review-card__rating-text">4/5</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-card__text">
+                            Спасибо большое💖 волосы восторг просто, такие мягкие
+                            и прямые, все очень понравилось, у тебя золотые
+                            ручки!💖
+                        </p>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-card__header">
+                            <div class="review-card__avatar"></div>
+                            <div class="review-card__user-info">
+                                <span class="review-card__username">Username 2</span>
+                                <div class="review-card__rating">
+                                    <span class="star filled"></span>
+                                    <span class="star filled"></span>
+                                    <span class="star filled"></span>
+                                    <span class="star filled"></span>
+                                    <span class="star unfilled"></span>
+                                    <span class="review-card__rating-text">4/5</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-card__text">
+                            Карин спасибо большое!) сделала кератин в первый
+                            раз, волосы просто вау, блестящие и прямые🥰
+                            обязательно приду еще на повтор!🧡💛
+                        </p>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-card__header">
+                            <div class="review-card__avatar"></div>
+                            <div class="review-card__user-info">
+                                <span class="review-card__username">Username 3</span>
+                                <div class="review-card__rating">
+                                    <span class="star filled"></span>
+                                    <span class="star filled"></span>
+                                    <span class="star filled"></span>
+                                    <span class="star filled"></span>
+                                    <span class="star unfilled"></span>
+                                    <span class="review-card__rating-text">4/5</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-card__text">
+                            Самый лучший мастер! Осталась супер довольна
+                            результатом, ты спасла мои волосы❤ ну очень
+                            комфортно с тобой общаться, как я и говорила, ходила бы
+                            каждый месяц!💛
+                        </p>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-card__header">
+                            <div class="review-card__avatar"></div>
+                            <div class="review-card__user-info">
+                                <span class="review-card__username">Username 4</span>
+                                <div class="review-card__rating">
+                                    <span class="star filled"></span>
+                                    <span class="star filled"></span>
+                                    <span class="star filled"></span>
+                                    <span class="star filled"></span>
+                                    <span class="star unfilled"></span>
+                                    <span class="review-card__rating-text">4/5</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-card__text">
+                            Карииииииина!🥳 волосы просто шелк! Красотка
+                            нереальная, хочу любоусь и других заставляю
+                            любоваться😍 спасибо большое, уверена, что это не
+                            первая и не последняя процедура🧖🏻‍♀️
+                        </p>
+                    </div>
+                </div>
+                <button class="carousel-arrow carousel-arrow--prev"></button>
+                <button class="carousel-arrow carousel-arrow--next"></button>
+            </div>
+
+            <div class="write-review">
+                <div class="write-review__left">
+                    <div class="write-review__avatar"></div>
+                    <div class="write-review__user-info">
+                        <span class="write-review__username">Username 5</span>
+                        <div class="write-review__rating write-review__rating--editable">
+                            <span class="star" data-value="1"></span>
+                            <span class="star" data-value="2"></span>
+                            <span class="star" data-value="3"></span>
+                            <span class="star" data-value="4"></span>
+                            <span class="star" data-value="5"></span>
+                            <span class="write-review__rating-text">0/5</span>
+                        </div>
+                    </div>
+                </div>
+                <input type="text" class="write-review__input" placeholder="Оставьте свой отзыв...">
+                <button class="button write-review__button">Отправить</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-map">
+        <div class="contact-map__content">
+            <a href="https://maps.app.goo.gl/WN8TiagRJSgKTrpCA" target="_blank" class="contact-map__link">
+                <img src="images/map.png" alt="Карта с расположением URBASH.hair" class="contact-map__image">
+            </a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <a href="#" class="logo footer__logo">URBASH.hair</a>
+            <p class="footer__address">Находимся по адресу: ул. Кирилла Туровского 18, Минск, Минская область, 220076</p>
+            <a href="https://www.instagram.com/urbash.hair/" target="_blank" class="instagram-icon footer__instagram-icon">
+                <img src="images/inst.png" alt="Instagram">
+            </a>
+        </div>
+    </footer>
+
+  </div> 
+
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ru.js"></script> 
+  <script src="js/main.js"></script> 
+  <script src="js/lr_18.js"></script> 
+  <script src="js/lr_19-20.js"></script> 
+
+</body>
+</html>

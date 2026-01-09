@@ -1,0 +1,123 @@
+.certificate-section-alt {
+    color: #e0e0e0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 580px;
+    font-family: 'Montserrat', sans-serif;
+    margin-top: 5px;
+}
+
+.certificate-section-alt__content {
+    display: flex;
+    flex-direction: column;
+    max-width: 2000px;
+    width: 100%;
+    padding: 0px;
+    gap: 40px;
+    align-items: center;
+    z-index: 2;
+    position: relative;
+    padding-left: 0;
+    justify-content: flex-start;
+}
+
+.certificate-section-alt__image-certificate {
+    flex-shrink: 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    overflow: hidden;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    margin: 0;
+}
+
+.certificate-section-alt__image-certificate img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.certificate-section-alt__text {
+    flex-grow: 1;
+    max-width: 800px;
+    text-align: left;
+    padding: 0;
+    margin: 0;
+    position: relative;
+}
+
+.certificate-section-alt__text p {
+    font-size: 1.2em;
+    line-height: 1.6;
+    font-weight: 400;
+    margin: 0;
+}
+
+.certificate-section-alt__decorative-lines {
+    position: absolute;
+    bottom: 0;
+    right: -100px;
+    width: 1200px;
+    max-width: 90%;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.9;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@media (min-width: 768px) {
+    .certificate-section-alt {
+        min-height: 580px;
+        margin-top: -160px;
+        padding-left: 0;
+    }
+
+    .certificate-section-alt__content {
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        padding: 20px 0 20px 40px;
+    }
+
+    .certificate-section-alt__image-certificate {
+        margin-right: 40px;
+    }
+
+    .certificate-section-alt__text {
+        margin-left: 0;
+        padding-right: 20px;
+    }
+
+    .certificate-section-alt__decorative-lines {
+        width: 1500px;
+        max-width: 80%;
+        right: -150px;
+        bottom: 0;
+    }
+}
+
+@media (min-width: 1200px) {
+    .certificate-section-alt {
+        margin-top: -180px;
+        padding-left: 0;
+    }
+
+    .certificate-section-alt__content {
+        padding: 20px 0 20px 80px;
+    }
+
+    .certificate-section-alt__decorative-lines {
+        width: 1800px;
+        max-width: 70%;
+        right: -200px;
+        bottom: 0;
+    }
+}

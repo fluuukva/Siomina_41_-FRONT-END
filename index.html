@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siomina_41_ FRONT-END</title>
+    <style>
+        /* --- НОВЫЕ НАСТРОЙКИ ЦВЕТОВ (MODERN DEEP STYLE) --- */
+        :root {
+            --primary-color: #4f46e5;    /* Насыщенный индиго */
+            --secondary-color: #1e1b4b;  /* Глубокий темно-синий */
+            --accent-color: #06b6d4;     /* Яркий циан */
+            --hover-color: #6366f1;      /* Светлый индиго */
+            --bg-color: #f8fafc;         /* Светло-серый фон */
+            --text-color: #1e293b;       /* Темно-серый текст */
+            --card-bg: #ffffff;
+            --gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* --- ШАПКА --- */
+        .page-header {
+            background: var(--secondary-color);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.4) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.2) 0, transparent 50%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .page-header h1 { 
+            margin: 0; 
+            font-size: 2.5rem; 
+            font-weight: 800; 
+            letter-spacing: -0.025em;
+            text-transform: uppercase;
+        }
+        
+        .subtitle { 
+            margin-top: 12px; 
+            opacity: 0.8; 
+            font-size: 1.2rem; 
+            font-weight: 300;
+        }
+        
+        .student-badge {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #e2e8f0;
+        }
+
+        /* --- КОНТЕЙНЕР --- */
+        .container {
+            max-width: 900px;
+            margin: -30px auto 40px; /* Наплыв на шапку */
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- МЕНЮ (КАРТОЧКА) --- */
+        .menu-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            padding: 50px;
+            width: 100%;
+            text-align: center;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .menu-title {
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        /* --- КНОПКИ-ССЫЛКИ --- */
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        a.btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            color: var(--secondary-color);
+            text-decoration: none;
+            padding: 18px 30px;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+            border: 2px solid #f1f5f9;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        a.btn:hover {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4);
+        }
+        
+        a.btn::after {
+            content: '→';
+            margin-left: 10px;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        a.btn:hover::after {
+            transform: translateX(5px);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- ПОДВАЛ --- */
+        .page-footer {
+            background-color: #f1f5f9;
+            color: #64748b;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .page-footer b {
+            color: var(--primary-color);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="page-header">
+        <h1>Siomina_41_ FRONT-END</h1>
+        <p class="subtitle">Портфолио лабораторных работ</p>
+        <div class="student-badge">Студент: Сёмина Лиза • Группа: ПЗТ-41</div>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="container">
+        <div class="menu-card">
+            <h2 class="menu-title">Рабочее пространство</h2>
+            
+            <div class="btn-container">
+                <a href="лаба 15/index.html" class="btn">Лабораторная работа 15</a>
+                <a href="лаба 16/index.html" class="btn">Лабораторная работа 16</a>
+                <a href="лр 17/main.html" class="btn">Лабораторная работа 17</a>
+                <a href="лр18-20/main.html" class="btn">Лабораторные 18, 19-20</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="page-footer">
+        <p><b>Siomina_41_ FRONT-END</b> © 2025 | Разработано для учебных целей</p>
+    </footer>
+
+</body>
+</html>
